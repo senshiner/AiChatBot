@@ -1,20 +1,57 @@
 # Pengujian Akurasi AiChatBot
 
 Hasil sementara UAS Kecerdasan Buatan, sesuai instruksi dosen: satu tim
-berisi tiga orang dengan pembagian kerja berikut.
+berisi tiga orang. Poin utama project ini adalah AiChatBot, sedangkan
+deteksi gambar adalah fitur tambahan di dalam aplikasinya. Karena itu
+pengujian akurasi dilakukan pada dua bagian:
+
+1. Akurasi jawaban AiChatBot, sebagai pengujian utama.
+2. Akurasi fitur deteksi gambar, sebagai pengujian fitur tambahan.
 
 ## Pembagian kerja
 
-1. Orang pertama, implementasi akurasi: menjalankan fitur Deteksi AI
-   AiChatBot ke semua gambar uji dan mencatat score ke CSV.
+1. Orang pertama, implementasi akurasi: menjalankan pengujian di
+   AiChatBot dan mencatat hasilnya ke CSV.
 2. Orang kedua, perhitungan manual: menghitung akurasi dari tabel yang
-   sama memakai confusion matrix.
-3. Orang ketiga, codingan akurasi: menjalankan `hitung_akurasi.py`
-   dan menjelaskan tahap-tahapnya.
+   sama dengan rumus.
+3. Orang ketiga, codingan akurasi: menjalankan script perhitungan dan
+   menjelaskan tahap-tahapnya.
 
 Hasil perhitungan manual dan hasil codingan harus sama.
 
-## Objek dan data uji
+## Pengujian utama: akurasi jawaban AiChatBot
+
+Siapkan 20 pertanyaan yang jawaban benarnya sudah diketahui. Setiap
+pertanyaan diajukan ke AiChatBot, lalu jawabannya dicatat dan dinilai
+BENAR atau SALAH dengan membandingkannya terhadap jawaban yang
+diharapkan. Penilaian dilakukan manusia karena jawaban chatbot
+bersifat generatif, sehingga tidak bisa dinilai hanya dari kesamaan
+teks persis.
+
+Data dicatat pada `hasil_uji_chatbot.csv` dengan kolom
+`nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian`.
+Template-nya ada di `hasil_uji_chatbot_template.csv`.
+
+Perhitungan manual:
+
+```text
+Akurasi jawaban = jumlah jawaban benar / total pertanyaan x 100%
+```
+
+Contoh pada `contoh_hasil_chatbot.csv` (contoh angka, bukan hasil uji
+sebenarnya): 8 benar dari 10 pertanyaan, sehingga akurasinya
+8/10 x 100% = 80,00%.
+
+Codingan:
+
+```bash
+python hitung_akurasi_chatbot.py hasil_uji_chatbot.csv
+```
+
+Tahap-tahapnya: membaca CSV, memeriksa penilaian tiap baris,
+menghitung jumlah BENAR dan SALAH, lalu menghitung akurasinya.
+
+## Pengujian fitur tambahan: akurasi deteksi gambar
 
 Objek uji adalah fitur Deteksi AI di AiChatBot
 (`POST /api/ai/detect`, score dari Sightengine). Jangan memakai mode
@@ -31,17 +68,9 @@ Prediksi mengikuti tampilan aplikasi:
 - score 40-69: Meragukan
 - score < 40: Asli
 
-## Perhitungan manual
-
-Dari label asli dan prediksi, hitung:
-
-- TP: gambar AI terdeteksi AI
-- TN: foto asli terdeteksi asli
-- FP: foto asli terdeteksi AI
-- FN: gambar AI terdeteksi asli
-- Meragukan: score 40-69
-
-Akurasi utama yang dipakai adalah akurasi ketat:
+Perhitungan manual memakai confusion matrix: TP (AI terdeteksi AI),
+TN (asli terdeteksi asli), FP (asli terdeteksi AI), FN (AI
+terdeteksi asli), dan jumlah Meragukan.
 
 ```text
 Akurasi ketat = (TP + TN) / total data x 100%
@@ -55,26 +84,23 @@ Contoh pada `contoh_hasil.csv` (contoh angka, bukan hasil uji
 sebenarnya): TP=8, TN=9, FP=1, FN=1, Meragukan=1, sehingga akurasi
 ketatnya (8+9)/20 x 100% = 85,00%.
 
-## Codingan akurasi
-
-Jalankan:
+Codingan:
 
 ```bash
 python hitung_akurasi.py hasil_uji.csv
 ```
 
-Tahap-tahapnya:
-
-1. Membaca CSV berisi nama file, label asli, dan score.
-2. Menentukan prediksi dari score dengan batas 70 dan 40.
-3. Membandingkan prediksi dengan label asli.
-4. Menghitung TP, TN, FP, FN, dan jumlah Meragukan.
-5. Menghitung akurasi ketat sebagai angka utama, serta akurasi tegas
-   (Meragukan dikeluarkan dari penyebut) sebagai pembanding.
+Tahap-tahapnya: membaca CSV, menentukan prediksi dari score dengan
+batas 70 dan 40, membandingkan prediksi dengan label asli,
+menghitung TP, TN, FP, FN, dan Meragukan, lalu menghitung akurasi
+ketat sebagai angka utama serta akurasi tegas sebagai pembanding.
 
 ## Isi folder
 
 - `PANDUAN.txt`: panduan singkat pembagian kerja dan tahap pengujian.
+- `hasil_uji_chatbot_template.csv`: template 20 pertanyaan uji chatbot.
+- `contoh_hasil_chatbot.csv`: contoh angka akurasi jawaban chatbot.
+- `hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
 - `hasil_uji_template.csv`: template pencatatan 20 gambar uji.
-- `contoh_hasil.csv`: contoh angka untuk memeriksa hitungan.
-- `hitung_akurasi.py`: codingan perhitungan akurasi.
+- `contoh_hasil.csv`: contoh angka akurasi deteksi gambar.
+- `hitung_akurasi.py`: codingan akurasi deteksi gambar.
