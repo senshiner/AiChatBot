@@ -1,0 +1,37 @@
+UAS Kecerdasan Buatan - Pengujian Akurasi AiChatBot
+====================================================
+
+Objek uji: fitur Deteksi AI di AiChatBot (POST /api/ai/detect, score Sightengine).
+Jangan pakai mode demo, score-nya acak.
+
+Pembagian kerja sesuai instruksi dosen:
+1. Orang pertama: jalankan deteksi ke semua gambar uji, catat score ke CSV.
+2. Orang kedua : hitung manual pakai confusion matrix dari tabel yang sama.
+3. Orang ketiga: jalankan hitung_akurasi.py, jelaskan tahap-tahapnya.
+Hasil manual dan hasil codingan harus sama.
+
+Tahap pengujian:
+1. Siapkan 20 gambar berlabel jelas: 10 hasil AI, 10 foto asli.
+2. Isi kolom score di hasil_uji_template.csv, simpan sebagai hasil_uji.csv.
+3. Tentukan prediksi dari score, sama seperti tampilan aplikasi:
+   score >= 70 = AI, score < 40 = ASLI, score 40-69 = MERAGUKAN.
+4. Hitung TP, TN, FP, FN, dan jumlah Meragukan.
+5. Akurasi ketat = (TP + TN) / total data x 100%.
+   Pada akurasi ketat, hasil Meragukan dihitung tidak benar.
+6. Bandingkan dengan keluaran: python hitung_akurasi.py hasil_uji.csv
+
+Catatan soal zona Meragukan:
+Aplikasi punya tiga hasil, bukan dua. Karena itu cara menghitungnya harus
+disepakati dulu sebelum pengujian, jangan diubah setelah melihat hasil.
+Pilihan yang paling mudah dipertahankan: akurasi ketat, Meragukan dihitung
+tidak benar karena sistem gagal memberi keputusan yang tegas.
+Script juga mencetak akurasi tegas (Meragukan dikeluarkan dari penyebut)
+sebagai angka pembanding, bukan angka utama.
+
+contoh_hasil.csv hanya contoh angka untuk memeriksa script dan hitungan
+manual, bukan hasil pengujian sebenarnya. Hasilnya: TP=8, TN=9, FP=1, FN=1,
+Meragukan=1, akurasi ketat 17/20 = 85,00%.
+
+Yang masih perlu dipastikan ke dosen atau teman tim:
+satu tim menguji satu proyek yang sama, atau tiap anggota tetap memakai
+proyek UTS masing-masing dengan peran bergantian.
