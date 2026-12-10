@@ -1,0 +1,11 @@
+nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian
+1,Umum,Apa ibu kota Indonesia?,Jakarta,Jakarta,BENAR
+2,Umum,Berapa hasil 15 + 27?,42,42,BENAR
+3,Umum,Siapa penemu lampu pijar?,Thomas Alva Edison,Thomas Alva Edison,BENAR
+4,Teknologi,Apa kepanjangan CPU?,Central Processing Unit,Central Processing Unit,BENAR
+5,Teknologi,Bahasa apa yang dipakai untuk membuat halaman web?,HTML,HTML,BENAR
+6,Umum,Apa warna bendera Indonesia?,Merah dan putih,Merah dan putih,BENAR
+7,Umum,Berapa jumlah hari dalam satu minggu?,7,7,BENAR
+8,Teknologi,Apa fungsi RAM?,Menyimpan data sementara saat program berjalan,Menyimpan data sementara,BENAR
+9,Umum,Planet apa yang paling dekat dengan Matahari?,Merkurius,Venus,SALAH
+10,Umum,Berapa hasil 9 x 8?,72,64,SALAH
