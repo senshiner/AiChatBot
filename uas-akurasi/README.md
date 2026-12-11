@@ -1,7 +1,8 @@
 # Pengujian Akurasi AiChatBot
 
-Hasil sementara UAS Kecerdasan Buatan, sesuai instruksi dosen: satu tim
-berisi tiga orang. Poin utama project ini adalah AiChatBot, sedangkan
+Hasil sementara UAS Kecerdasan Buatan, sesuai instruksi dosen.
+Kelompok ini berisi dua orang, jadi peran perhitungan manual dan
+peran akurasi-validasi digabung dipegang satu orang. Poin utama project ini adalah AiChatBot, sedangkan
 deteksi gambar adalah fitur tambahan di dalam aplikasinya. Karena itu
 pengujian akurasi dilakukan pada dua bagian:
 
@@ -10,14 +11,17 @@ pengujian akurasi dilakukan pada dua bagian:
 
 ## Pembagian kerja
 
-1. Orang pertama, implementasi akurasi: menjalankan pengujian di
-   AiChatBot dan mencatat hasilnya ke CSV.
-2. Orang kedua, perhitungan manual: menghitung akurasi dari tabel yang
-   sama dengan rumus.
-3. Orang ketiga, codingan akurasi: menjalankan script perhitungan dan
-   menjelaskan tahap-tahapnya.
+1. Orang pertama, perhitungan manual serta akurasi dan validasi
+   dengan sistem: menjalankan pengujian di AiChatBot, mencatat
+   hasilnya ke CSV, menghitung akurasi secara manual memakai formula
+   masing-masing pengujian, lalu memvalidasi hasilnya dengan keluaran
+   sistem AiChatBot.
+2. Orang kedua, implementasi model dengan coding: membuat dan
+   menjalankan codingan akurasi (`hitung_akurasi_chatbot.py` dan
+   `hitung_akurasi.py`), lalu menjelaskan syntax dan tahap-tahapnya.
 
-Hasil perhitungan manual dan hasil codingan harus sama.
+Hasil perhitungan manual, hasil validasi sistem, dan hasil codingan
+harus sama.
 
 ## Pengujian utama: akurasi jawaban AiChatBot
 
