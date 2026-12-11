@@ -6,12 +6,17 @@ tambahan di dalam aplikasinya. Pengujian akurasi dilakukan pada dua
 bagian: akurasi jawaban AiChatBot sebagai pengujian utama, dan
 akurasi deteksi gambar sebagai pengujian fitur tambahan.
 
-Pembagian kerja sesuai instruksi dosen:
-1. Orang pertama: implementasi akurasi, menjalankan pengujian di
-   AiChatBot dan mencatat hasilnya ke CSV.
-2. Orang kedua : hitung manual dari tabel yang sama.
-3. Orang ketiga: jalankan codingan akurasi, jelaskan tahap-tahapnya.
-Hasil manual dan hasil codingan harus sama.
+Kelompok ini berisi dua orang. Sesuai instruksi dosen, peran
+perhitungan manual dan peran akurasi-validasi digabung satu orang:
+1. Orang pertama: perhitungan manual memakai formula masing-masing
+   pengujian, sekaligus akurasi dan validasi dengan sistem.
+   Menjalankan pengujian di AiChatBot, mencatat hasil ke CSV,
+   menghitung akurasi manual, lalu mencocokkannya dengan keluaran
+   sistem AiChatBot.
+2. Orang kedua: implementasi model dengan coding. Membuat dan
+   menjalankan hitung_akurasi_chatbot.py dan hitung_akurasi.py,
+   lalu menjelaskan syntax dan tahap-tahapnya.
+Hasil manual, hasil validasi sistem, dan hasil codingan harus sama.
 
 Pengujian utama, akurasi jawaban AiChatBot:
 1. Siapkan 20 pertanyaan yang jawaban benarnya sudah diketahui.
