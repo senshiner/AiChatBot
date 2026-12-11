@@ -101,7 +101,6 @@ ketat sebagai angka utama serta akurasi tegas sebagai pembanding.
 
 ## Isi folder
 
-- `PANDUAN.txt`: panduan singkat pembagian kerja dan tahap pengujian.
 - `hasil_uji_chatbot_template.csv`: template 20 pertanyaan uji chatbot.
 - `contoh_hasil_chatbot.csv`: contoh angka akurasi jawaban chatbot.
 - `hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
