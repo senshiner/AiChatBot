@@ -17,8 +17,8 @@ pengujian akurasi dilakukan pada dua bagian:
    masing-masing pengujian, lalu memvalidasi hasilnya dengan keluaran
    sistem AiChatBot.
 2. Orang kedua, implementasi model dengan coding: membuat dan
-   menjalankan codingan akurasi (`2-hitung_akurasi_chatbot.py` dan
-   `2-hitung_akurasi_gambar.py`), lalu menjelaskan syntax dan tahap-tahapnya.
+   menjalankan codingan akurasi (`hitung_akurasi_chatbot.py` dan
+   `hitung_akurasi_gambar.py`), lalu menjelaskan syntax dan tahap-tahapnya.
 
 Hasil perhitungan manual, hasil validasi sistem, dan hasil codingan
 harus sama.
@@ -39,7 +39,7 @@ teks persis.
 
 Data dicatat pada `hasil_uji_chatbot.csv` dengan kolom
 `nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian`.
-Template-nya ada di `1-template_hasil_uji_chatbot.csv`.
+Template-nya ada di `template_hasil_uji_chatbot.csv`.
 
 **[Orang 1]** Perhitungan manual:
 
@@ -47,14 +47,14 @@ Template-nya ada di `1-template_hasil_uji_chatbot.csv`.
 Akurasi jawaban = jumlah jawaban benar / total pertanyaan x 100%
 ```
 
-Contoh pada `1-contoh_hasil_uji_chatbot.csv` (contoh angka, bukan hasil uji
+Contoh pada `contoh_hasil_uji_chatbot.csv` (contoh angka, bukan hasil uji
 sebenarnya): 8 benar dari 10 pertanyaan, sehingga akurasinya
 8/10 x 100% = 80,00%.
 
 **[Orang 2]** Codingan:
 
 ```bash
-python 2-hitung_akurasi_chatbot.py hasil_uji_chatbot.csv
+python hitung_akurasi_chatbot.py hasil_uji_chatbot.csv
 ```
 
 Tahap-tahapnya: membaca CSV, memeriksa penilaian tiap baris,
@@ -69,7 +69,7 @@ demo karena score-nya acak.
 Data uji sementara: 20 gambar berlabel jelas, terdiri dari 10 gambar
 hasil AI dan 10 foto asli. Score dicatat pada `hasil_uji_gambar.csv` dengan
 kolom `nama_file,label_asli,score`. Template-nya ada di
-`1-template_hasil_uji_gambar.csv`.
+`template_hasil_uji_gambar.csv`.
 
 Prediksi mengikuti tampilan aplikasi:
 
@@ -89,14 +89,14 @@ Hasil Meragukan dihitung tidak benar karena sistem tidak memberi
 keputusan yang tegas. Aturan ini disepakati sebelum pengujian dan
 tidak diubah setelah melihat hasil.
 
-Contoh pada `1-contoh_hasil_uji_gambar.csv` (contoh angka, bukan hasil uji
+Contoh pada `contoh_hasil_uji_gambar.csv` (contoh angka, bukan hasil uji
 sebenarnya): TP=8, TN=9, FP=1, FN=1, Meragukan=1, sehingga akurasi
 ketatnya (8+9)/20 x 100% = 85,00%.
 
 **[Orang 2]** Codingan:
 
 ```bash
-python 2-hitung_akurasi_gambar.py hasil_uji_gambar.csv
+python hitung_akurasi_gambar.py hasil_uji_gambar.csv
 ```
 
 Tahap-tahapnya: membaca CSV, menentukan prediksi dari score dengan
@@ -106,9 +106,9 @@ ketat sebagai angka utama serta akurasi tegas sebagai pembanding.
 
 ## Isi folder
 
-- **[Orang 1]** `1-template_hasil_uji_chatbot.csv`: template 20 pertanyaan uji chatbot.
-- **[Orang 1]** `1-contoh_hasil_uji_chatbot.csv`: contoh angka akurasi jawaban chatbot.
-- **[Orang 2]** `2-hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
-- **[Orang 1]** `1-template_hasil_uji_gambar.csv`: template pencatatan 20 gambar uji.
-- **[Orang 1]** `1-contoh_hasil_uji_gambar.csv`: contoh angka akurasi deteksi gambar.
-- **[Orang 2]** `2-hitung_akurasi_gambar.py`: codingan akurasi deteksi gambar.
+- **[Orang 1]** `template_hasil_uji_chatbot.csv`: template 20 pertanyaan uji chatbot.
+- **[Orang 1]** `contoh_hasil_uji_chatbot.csv`: contoh angka akurasi jawaban chatbot.
+- **[Orang 2]** `hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
+- **[Orang 1]** `template_hasil_uji_gambar.csv`: template pencatatan 20 gambar uji.
+- **[Orang 1]** `contoh_hasil_uji_gambar.csv`: contoh angka akurasi deteksi gambar.
+- **[Orang 2]** `hitung_akurasi_gambar.py`: codingan akurasi deteksi gambar.
