@@ -16,7 +16,8 @@ import sys
 
 def main():
     if len(sys.argv) != 2:
-        print("Pakai: python hitung_akurasi_chatbot.py hasil_uji_chatbot.csv")
+        print("Pakai: python hitung_akurasi_chatbot.py contoh_hasil_uji_chatbot.csv")
+        print("   atau: python hitung_akurasi_chatbot.py template_hasil_uji_chatbot.csv")
         return 1
 
     benar = 0
