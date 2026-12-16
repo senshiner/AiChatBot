@@ -11,21 +11,19 @@ pengujian akurasi dilakukan pada dua bagian:
 
 ## Pembagian kerja
 
-1. Orang pertama, perhitungan manual serta akurasi dan validasi
+1. Orang A, perhitungan manual serta akurasi dan validasi
    dengan sistem: menjalankan pengujian di AiChatBot, mencatat
    hasilnya ke CSV, menghitung akurasi secara manual memakai formula
    masing-masing pengujian, lalu memvalidasi hasilnya dengan keluaran
    sistem AiChatBot.
-2. Orang kedua, implementasi model dengan coding: membuat dan
+2. Orang B, implementasi model dengan coding: membuat dan
    menjalankan codingan akurasi (`hitung_akurasi_chatbot.py` dan
    `hitung_akurasi_gambar.py`), lalu menjelaskan syntax dan tahap-tahapnya.
 
 Hasil perhitungan manual, hasil validasi sistem, dan hasil codingan
 harus sama.
 
-Angka di awal nama file menunjukkan pemiliknya: file berawalan `1-`
-dipelajari orang 1, file berawalan `2-` dipelajari orang 2. Tanda
-**[Orang 1]** dan **[Orang 2]** di bawah menunjukkan bagian yang
+Tanda **[Orang A]** dan **[Orang B]** di bawah menunjukkan bagian yang
 harus dipelajari masing-masing orang.
 
 ## Pengujian utama: akurasi jawaban AiChatBot
@@ -41,7 +39,7 @@ Data dicatat pada `hasil_uji_chatbot.csv` dengan kolom
 `nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian`.
 Template-nya ada di `template_hasil_uji_chatbot.csv`.
 
-**[Orang 1]** Perhitungan manual:
+**[Orang A]** Perhitungan manual:
 
 ```text
 Akurasi jawaban = jumlah jawaban benar / total pertanyaan x 100%
@@ -51,7 +49,7 @@ Contoh pada `contoh_hasil_uji_chatbot.csv` (contoh angka, bukan hasil uji
 sebenarnya): 8 benar dari 10 pertanyaan, sehingga akurasinya
 8/10 x 100% = 80,00%.
 
-**[Orang 2]** Codingan:
+**[Orang B]** Codingan:
 
 ```bash
 python hitung_akurasi_chatbot.py hasil_uji_chatbot.csv
@@ -77,7 +75,7 @@ Prediksi mengikuti tampilan aplikasi:
 - score 40-69: Meragukan
 - score < 40: Asli
 
-**[Orang 1]** Perhitungan manual memakai confusion matrix: TP (AI terdeteksi AI),
+**[Orang A]** Perhitungan manual memakai confusion matrix: TP (AI terdeteksi AI),
 TN (asli terdeteksi asli), FP (asli terdeteksi AI), FN (AI
 terdeteksi asli), dan jumlah Meragukan.
 
@@ -93,7 +91,7 @@ Contoh pada `contoh_hasil_uji_gambar.csv` (contoh angka, bukan hasil uji
 sebenarnya): TP=8, TN=9, FP=1, FN=1, Meragukan=1, sehingga akurasi
 ketatnya (8+9)/20 x 100% = 85,00%.
 
-**[Orang 2]** Codingan:
+**[Orang B]** Codingan:
 
 ```bash
 python hitung_akurasi_gambar.py hasil_uji_gambar.csv
@@ -106,9 +104,9 @@ ketat sebagai angka utama serta akurasi tegas sebagai pembanding.
 
 ## Isi folder
 
-- **[Orang 1]** `template_hasil_uji_chatbot.csv`: template 20 pertanyaan uji chatbot.
-- **[Orang 1]** `contoh_hasil_uji_chatbot.csv`: contoh angka akurasi jawaban chatbot.
-- **[Orang 2]** `hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
-- **[Orang 1]** `template_hasil_uji_gambar.csv`: template pencatatan 20 gambar uji.
-- **[Orang 1]** `contoh_hasil_uji_gambar.csv`: contoh angka akurasi deteksi gambar.
-- **[Orang 2]** `hitung_akurasi_gambar.py`: codingan akurasi deteksi gambar.
+- **[Orang A]** `template_hasil_uji_chatbot.csv`: template 20 pertanyaan uji chatbot.
+- **[Orang A]** `contoh_hasil_uji_chatbot.csv`: contoh angka akurasi jawaban chatbot.
+- **[Orang B]** `hitung_akurasi_chatbot.py`: codingan akurasi jawaban chatbot.
+- **[Orang A]** `template_hasil_uji_gambar.csv`: template pencatatan 20 gambar uji.
+- **[Orang A]** `contoh_hasil_uji_gambar.csv`: contoh angka akurasi deteksi gambar.
+- **[Orang B]** `hitung_akurasi_gambar.py`: codingan akurasi deteksi gambar.
