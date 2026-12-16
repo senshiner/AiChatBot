@@ -9,6 +9,10 @@ pengujian akurasi dilakukan pada dua bagian:
 1. Akurasi jawaban AiChatBot, sebagai pengujian utama.
 2. Akurasi fitur deteksi gambar, sebagai pengujian fitur tambahan.
 
+File `contoh_...` berisi data dummy untuk mencoba program. File
+`template_...` yang diisi data hasil uji sebenarnya, lalu file
+template itu juga yang dijalankan.
+
 ## Pembagian kerja
 
 1. Orang A, perhitungan manual serta akurasi dan validasi
@@ -35,9 +39,9 @@ diharapkan. Penilaian dilakukan manusia karena jawaban chatbot
 bersifat generatif, sehingga tidak bisa dinilai hanya dari kesamaan
 teks persis.
 
-Data dicatat pada `hasil_uji_chatbot.csv` dengan kolom
+Data dicatat pada `template_hasil_uji_chatbot.csv` dengan kolom
 `nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian`.
-Template-nya ada di `template_hasil_uji_chatbot.csv`.
+Isi file template itu mengikuti cara pengisian pada file contoh.
 
 **[Orang A]** Perhitungan manual:
 
@@ -52,7 +56,8 @@ sebenarnya): 8 benar dari 10 pertanyaan, sehingga akurasinya
 **[Orang B]** Codingan:
 
 ```bash
-python hitung_akurasi_chatbot.py hasil_uji_chatbot.csv
+python hitung_akurasi_chatbot.py contoh_hasil_uji_chatbot.csv
+python hitung_akurasi_chatbot.py template_hasil_uji_chatbot.csv
 ```
 
 Tahap-tahapnya: membaca CSV, memeriksa penilaian tiap baris,
@@ -65,9 +70,9 @@ Objek uji adalah fitur Deteksi AI di AiChatBot
 demo karena score-nya acak.
 
 Data uji sementara: 20 gambar berlabel jelas, terdiri dari 10 gambar
-hasil AI dan 10 foto asli. Score dicatat pada `hasil_uji_gambar.csv` dengan
-kolom `nama_file,label_asli,score`. Template-nya ada di
-`template_hasil_uji_gambar.csv`.
+hasil AI dan 10 foto asli. Score dicatat pada `template_hasil_uji_gambar.csv` dengan
+kolom `nama_file,label_asli,score`. Isi file template itu mengikuti
+cara pengisian pada file contoh.
 
 Prediksi mengikuti tampilan aplikasi:
 
@@ -94,7 +99,8 @@ ketatnya (8+9)/20 x 100% = 85,00%.
 **[Orang B]** Codingan:
 
 ```bash
-python hitung_akurasi_gambar.py hasil_uji_gambar.csv
+python hitung_akurasi_gambar.py contoh_hasil_uji_gambar.csv
+python hitung_akurasi_gambar.py template_hasil_uji_gambar.csv
 ```
 
 Tahap-tahapnya: membaca CSV, menentukan prediksi dari score dengan

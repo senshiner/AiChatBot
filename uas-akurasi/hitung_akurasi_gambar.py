@@ -10,7 +10,8 @@ score < 40   -> ASLI
 40-69        -> MERAGUKAN
 
 Cara pakai:
-    python hitung_akurasi_gambar.py hasil_uji_gambar.csv
+    python hitung_akurasi_gambar.py contoh_hasil_uji_gambar.csv
+    python hitung_akurasi_gambar.py template_hasil_uji_gambar.csv
 """
 
 import csv
@@ -26,15 +27,26 @@ def prediksi(score):
 
 
 def main():
-    nama_file = sys.argv[1] if len(sys.argv) > 1 else "hasil_uji_gambar.csv"
+    if len(sys.argv) != 2:
+        print("Pakai: python hitung_akurasi_gambar.py contoh_hasil_uji_gambar.csv")
+        print("   atau: python hitung_akurasi_gambar.py template_hasil_uji_gambar.csv")
+        return 1
+    nama_file = sys.argv[1]
 
     tp = tn = fp = fn = meragukan = 0
     total = 0
 
     with open(nama_file, newline="", encoding="utf-8") as f:
         for baris in csv.DictReader(f):
-            label = baris["label_asli"].strip().upper()
-            score = float(baris["score"])
+            label = (baris.get("label_asli") or "").strip().upper()
+            score_text = (baris.get("score") or "").strip()
+            if not score_text:
+                continue
+            try:
+                score = float(score_text)
+            except ValueError:
+                print(f"Score tidak valid pada {baris.get('nama_file', '?')}: {score_text}")
+                return 1
             hasil = prediksi(score)
             total += 1
 
@@ -51,6 +63,10 @@ def main():
             elif label == "AI" and hasil == "ASLI":
                 fn += 1
 
+    if total == 0:
+        print("Tidak ada baris yang sudah diisi score-nya.")
+        return 1
+
     benar = tp + tn
     tegas = total - meragukan
 
@@ -65,7 +81,8 @@ def main():
     print(f"Akurasi ketat   = (TP+TN)/total = ({tp}+{tn})/{total} = {benar / total * 100:.2f}%")
     if tegas > 0:
         print(f"Akurasi tegas   = (TP+TN)/(total-meragukan) = {benar}/{tegas} = {benar / tegas * 100:.2f}%")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
