@@ -10,7 +10,7 @@ score < 40   -> ASLI
 40-69        -> MERAGUKAN
 
 Cara pakai:
-    python 2-hitung_akurasi_gambar.py hasil_uji_gambar.csv
+    python hitung_akurasi_gambar.py hasil_uji_gambar.csv
 """
 
 import csv
