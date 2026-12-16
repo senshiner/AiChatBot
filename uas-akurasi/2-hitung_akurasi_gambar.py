@@ -10,7 +10,7 @@ score < 40   -> ASLI
 40-69        -> MERAGUKAN
 
 Cara pakai:
-    python hitung_akurasi.py hasil_uji.csv
+    python 2-hitung_akurasi_gambar.py hasil_uji_gambar.csv
 """
 
 import csv
@@ -26,7 +26,7 @@ def prediksi(score):
 
 
 def main():
-    nama_file = sys.argv[1] if len(sys.argv) > 1 else "hasil_uji.csv"
+    nama_file = sys.argv[1] if len(sys.argv) > 1 else "hasil_uji_gambar.csv"
 
     tp = tn = fp = fn = meragukan = 0
     total = 0
