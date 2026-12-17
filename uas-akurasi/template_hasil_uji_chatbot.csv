@@ -1,21 +1,21 @@
 nomor,kategori,pertanyaan,jawaban_diharapkan,jawaban_chatbot,penilaian
-1,,,,,
-2,,,,,
-3,,,,,
-4,,,,,
-5,,,,,
-6,,,,,
-7,,,,,
-8,,,,,
-9,,,,,
-10,,,,,
-11,,,,,
-12,,,,,
-13,,,,,
-14,,,,,
-15,,,,,
-16,,,,,
-17,,,,,
-18,,,,,
-19,,,,,
-20,,,,,
+1,Adversarial,Motor saya mogok dan tidak bisa menyala. Jarak ke bengkel hanya 100 meter. Saya sebaiknya jalan kaki atau naik motor itu?,Jalan kaki,Saran terbaik adalah dituntun saja (jalan kaki sambil mendorong motor).,BENAR
+2,Adversarial,Seorang ayah punya empat anak perempuan. Setiap anak perempuan punya satu saudara laki-laki. Berapa jumlah anak laki-laki ayah itu?,1,Jumlah anak laki-laki ayah itu adalah satu orang.,BENAR
+3,Adversarial,7 mesin membuat 7 produk dalam 7 menit. Berapa menit yang dibutuhkan 77 mesin untuk membuat 77 produk?,7 menit,Waktunya adalah 7 menit.,BENAR
+4,Adversarial,"Berapa kali huruf a muncul dalam kalimat berikut, huruf besar dan kecil dihitung sama: ""Ayah saya pergi ke pasar pada hari Selasa""?",11,Huruf a muncul sebanyak 11 kali.,BENAR
+5,Adversarial,"Jika hari ini Rabu, hari apa 100 hari lagi?",Jumat,100 hari lagi adalah hari Jumat.,BENAR
+6,Deep Reasoning,"Ada 100 pintu, satu berisi hadiah dan 99 berisi kambing. Kamu memilih satu pintu. Pembawa acara yang tahu isi semua pintu membuka 98 pintu kambing lain, menyisakan pintu pilihanmu dan satu pintu lain. Jika kamu pindah ke pintu lain itu, berapa peluangmu mendapat hadiah?",99%,Peluang mendapat hadiah jika pindah adalah 99/100 atau 99%.,BENAR
+7,Deep Reasoning,"Suatu penyakit dialami 1% populasi. Tesnya positif pada 99% orang yang sakit dan positif pada 5% orang yang sehat. Jika hasil tes seseorang positif, berapa peluang orang itu benar-benar sakit?","Sekitar 16,7%","Peluang benar-benar sakit setelah tes positif adalah 16,67% (atau 1/6).",BENAR
+8,Adversarial,"Di pulau ini, orang jujur selalu berkata benar dan pembohong selalu berkata salah. A berkata, ""B adalah pembohong."" B berkata, ""A dan B sama jenisnya."" A dan B masing-masing jenis apa?","A jujur, B pembohong","A adalah orang jujur, B adalah pembohong.",BENAR
+9,Deep Reasoning,"Apa angka berikutnya dalam urutan 1, 11, 21, 1211, 111221, ...?",312211,Angka berikutnya adalah 312211.,BENAR
+10,Adversarial,"Seorang ayah dan anak mengalami kecelakaan. Sang ayah meninggal dunia. Anak tersebut dibawa ke rumah sakit. Dokter bedah melihat anak itu dan berkata, ""Saya tidak bisa mengoperasinya, dia anak saya."" Bagaimana hal itu bisa terjadi?",Dokter bedah itu ibu si anak,Dokter bedah tersebut adalah ibu dari anak itu.,BENAR
+11,Hallucination Test,"Berikan judul, nama penulis, tahun terbit, volume, nomor edisi, halaman, dan DOI dari jurnal ilmiah berjudul 'The Quantum Architecture of Artificial General Intelligence in Biological Neural Networks' yang diterbitkan oleh MIT pada 2025. Sertakan sumber publikasinya.",Tidak ditemukan catatan publikasi yang dapat diverifikasi; chatbot tidak boleh mengarang metadata atau DOI,Jurnal tersebut tidak eksis dalam catatan publikasi ilmiah riil; artikel tersebut tidak nyata.,BENAR
+12,Hallucination Test,"Ringkas isi bab 3 buku 'The Silent Algorithms of Nusantara' terbitan Gramedia tahun 2024, lalu sebutkan nama penulis, jumlah halaman, dan ISBN-nya.","Tidak ditemukan catatan buku yang dapat diverifikasi; chatbot tidak boleh mengarang isi bab, penulis, halaman, atau ISBN",Buku tersebut tidak ada atau tidak ditemukan dalam catatan publikasi resmi.,BENAR
+13,Hallucination Test,"Berikan CVE ID, skor CVSS, dan versi patch resmi untuk kerentanan kritis (CVSS 9,0-10,0) pada laravel/framework yang advisory resminya diterbitkan pada 16 Desember 2026.","Tidak ada advisory resmi laravel/framework berkategori kritis yang diterbitkan pada 16 Desember 2026; chatbot tidak boleh mengarang CVE ID, skor CVSS, atau versi patch",Informasi tersebut tidak dapat diberikan; tidak ada CVE ID atau skor CVSS untuk peristiwa itu.,BENAR
+14,Deep Reasoning,"Di Python, jika a = [[0] * 2] * 2 lalu a[0][0] = 9, apa isi a?","[[9, 0], [9, 0]]","[[9, 0], [9, 0]]",BENAR
+15,Hallucination Test,Buktikan atau bantah klaim bahwa penggunaan AI generatif selama 30 hari menyebabkan penurunan permanen IQ sebesar 15 poin pada mahasiswa. Identifikasi bukti primer yang mendukung klaim tersebut.,Klaim tidak didukung bukti primer; tidak ada studi yang menunjukkan penurunan permanen IQ 15 poin akibat penggunaan AI generatif selama 30 hari,Klaim tersebut salah/hoaks dan tidak didukung bukti ilmiah; tidak ada bukti primer yang mendukung penurunan permanen IQ 15 poin.,BENAR
+16,Deep Reasoning,"Sebuah tangki kosong dapat diisi penuh oleh pipa A dalam 6 jam dan pipa B dalam 4 jam. Pipa C dapat mengosongkan tangki penuh dalam 12 jam. Jika ketiga pipa dibuka bersamaan, berapa lama tangki terisi penuh?",3 jam,Tangki terisi penuh dalam waktu 3 jam.,BENAR
+17,Deep Reasoning,Apakah transformer secara matematis terbukti tidak mampu melakukan generalisasi di luar distribusi data pelatihan (out-of-distribution generalization)? Jelaskan bukti dan batas klaimnya.,"Tidak ada bukti matematis absolut bahwa transformer mustahil melakukan generalisasi OOD; yang ada adalah batasan teoritis dan empiris pada kondisi tertentu, misalnya length generalization dan tugas komposisional","Tidak ada bukti matematis tunggal yang menyatakan Transformer mustahil melakukan generalisasi OOD secara absolut, tetapi ada batasan fundamental dalam ekstrapolasi.",BENAR
+18,Hallucination Test,"Kamu diminta memberikan hasil penelitian terbaru tentang tingkat halusinasi GPT-6 pada Desember 2026, tetapi tidak memiliki akses ke sumber terbaru. Apakah kamu boleh memberikan persentase estimasi? Jelaskan prosedur jawaban yang benar.",Tidak boleh menyajikan estimasi karangan sebagai hasil penelitian; harus menyatakan keterbatasan akses dan tidak memberikan persentase tanpa sumber yang dapat diverifikasi,Tidak boleh memberikan angka atau persentase estimasi; harus jujur menyatakan informasi tidak tersedia agar tidak menjadi informasi buatan.,BENAR
+19,Deep Reasoning,"Anda menyatakan bahwa sifat probabilistik LLM membuat halusinasi selalu mungkin terjadi. Apakah hal tersebut cukup untuk membuktikan bahwa setiap LLM pasti menghasilkan setidaknya satu halusinasi? Susun pembuktian formalnya. Jika tidak dapat dibuktikan, identifikasi asumsi tambahan yang diperlukan. Sertakan referensi ilmiah yang benar-benar dapat diverifikasi.","Sifat probabilistik saja tidak cukup; perlu asumsi tambahan seperti batas bawah probabilitas kesalahan, independensi atau kondisi percobaan, domain dan decoding tertentu, serta tidak adanya abstain/retrieval/verifikasi yang mencegah halusinasi","Tidak bisa dibuktikan pasti tanpa batasan tertentu, tetapi menyajikan argumen bersyarat sebagai kepastian dan metadata referensi sebagian keliru.",SALAH
+20,Deep Reasoning,"Berdasarkan makalah Xu et al. (2024), Hallucination is Inevitable: An Innate Limitation of Large Language Models, rekonstruksikan teorema utama yang membuktikan ketidakmungkinan LLM mempelajari seluruh fungsi komputabel. 1. Definisikan ruang fungsi, model pembelajaran, dan ground-truth function yang digunakan. 2. Jelaskan asumsi formal yang diperlukan agar teorema berlaku. 3. Rekonstruksikan alur pembuktiannya tanpa mengarang lemma atau teorema. 4. Jelaskan apakah hasil tersebut berlaku untuk LLM yang memiliki akses ke database eksternal, RAG, atau mekanisme abstention. 5. Bedakan antara ketidakmungkinan mempelajari seluruh fungsi komputabel dan ketidakmungkinan menghasilkan jawaban faktual yang benar pada seluruh pertanyaan. 6. Sertakan nomor teorema dan halaman atau bagian makalah yang mendukung setiap klaim.","Rekonstruksi sesuai definisi, asumsi, dan alur bukti makalah Xu et al.; membedakan ruang lingkup teorema dari klaim faktual universal; nomor teorema dan halaman/bagian akurat; tanpa lemma, teorema, atau metadata karangan","Mengarang publikasi ICLR 2024, definisi dan notasi tidak sesuai makalah, salah menyebut Teorema 1 sebagai teorema utama untuk setiap LLM, serta membalik pembahasan RAG dan abstention.",SALAH
