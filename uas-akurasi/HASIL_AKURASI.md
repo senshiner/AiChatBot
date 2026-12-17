@@ -5,7 +5,26 @@ Senshiner (Orang 2) mencari dan membuat kodingan akurasi.
 
 ## Referensi rumus akurasi
 
-Akurasi adalah persentase jawaban benar dari seluruh pertanyaan uji:
+Referensi dari materi yang pernah diberikan:
+
+1. Materi Algoritma NLP & LLM (`Materi_Algoritma_NLP_LLM__1.pptx`),
+   slide Studi Kasus: Chatbot Layanan Akademik, menyebut evaluasi
+   chatbot dilakukan dengan:
+
+   > "Evaluasi dengan akurasi jawaban, waktu respons, dan kepuasan pengguna."
+
+   AiChatBot adalah chatbot berbasis LLM, jadi evaluasinya memakai
+   akurasi jawaban seperti pada materi tersebut.
+
+2. Materi Kecerdasan Buatan Delta Rule pada Perceptron
+   (`Delta_Rule_pada_Perceptron_Pertemuan_14-15_AI.pdf`) menyebut
+   tujuan pembelajaran:
+
+   > "Menghitung akurasi model untuk mengevaluasi hasil pelatihan."
+
+Kedua materi tersebut tidak menuliskan rumus akurasi secara eksplisit.
+Rumus yang dipakai adalah definisi akurasi jawaban, yaitu persentase
+jawaban benar dari seluruh pertanyaan uji:
 
 ```text
 Akurasi = Jumlah jawaban BENAR / Total pertanyaan x 100%
