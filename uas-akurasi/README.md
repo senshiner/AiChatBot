@@ -26,19 +26,27 @@ Di folder ini Orang 1 disebut Orang A dan Orang 2 disebut Orang B.
 3. Catat jawaban chatbot apa adanya ke tabel/CSV.
 4. Beri penilaian BENAR jika jawaban sesuai kunci, SALAH jika tidak sesuai.
 5. Hitung manual di kertas jumlah BENAR dan SALAH.
-6. Hitung manual akurasinya di kertas: jumlah BENAR / 20 x 100%.
-7. Serahkan hasil pengujian dan kertas hitungan manual ke Orang B.
+6. Hitung manual akurasi chatbot di kertas: jumlah BENAR / 20 x 100%.
+7. Siapkan 20 gambar uji berlabel AI/ASLI, jalankan fitur deteksi
+   gambar AiChatBot, dan catat score tiap gambar ke tabel/CSV.
+8. Hitung manual di kertas confusion matrix deteksi gambar
+   (TP, TN, FP, FN, Meragukan) dan akurasi ketatnya:
+   (TP + TN) / 20 x 100%.
+9. Serahkan kedua hasil pengujian dan kertas hitungan manual ke Orang B.
 
 **Orang B (Orang 2): mencari dan membuat codingan akurasi**
 
 1. Cari referensi rumus dan cara menghitung akurasi.
-2. Buat program `hitung_akurasi_chatbot.py` berdasarkan rumus akurasi.
+2. Buat dua program berdasarkan rumus akurasi:
+   `hitung_akurasi_chatbot.py` untuk akurasi jawaban chatbot dan
+   `hitung_akurasi_gambar.py` untuk akurasi deteksi gambar.
 3. Terima tabel hasil pengujian dan hitungan manual dari Orang A.
-4. Masukkan data ke program dan jalankan.
-5. Catat hasil akurasi dari program.
-6. Cocokkan hasil program dengan hitungan manual Orang A. Jika
+4. Masukkan data ke kedua program dan jalankan.
+5. Catat hasil akurasi dari kedua program.
+6. Cocokkan hasil kedua program dengan hitungan manual Orang A. Jika
    berbeda, periksa ulang datanya.
-7. Jelaskan tahapan codingannya dan tulis kesimpulan hasil akurasi.
+7. Jelaskan tahapan codingan kedua program dan tulis kesimpulan
+   hasil akurasinya.
 
 Hasil hitungan manual di kertas dan hasil codingan harus sama.
 
