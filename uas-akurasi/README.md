@@ -15,17 +15,32 @@ template itu juga yang dijalankan.
 
 ## Pembagian kerja
 
-1. Orang A, perhitungan manual serta akurasi dan validasi
-   dengan sistem: menjalankan pengujian di AiChatBot, mencatat
-   hasilnya ke CSV, menghitung akurasi secara manual memakai formula
-   masing-masing pengujian, lalu memvalidasi hasilnya dengan keluaran
-   sistem AiChatBot.
-2. Orang B, implementasi model dengan coding: membuat dan
-   menjalankan codingan akurasi (`hitung_akurasi_chatbot.py` dan
-   `hitung_akurasi_gambar.py`), lalu menjelaskan syntax dan tahap-tahapnya.
+Sesuai arahan dosen: Orang 1 mengimplementasikan dan menghitung
+akurasi, Orang 2 mencari codingan akurasinya beserta tahap-tahapnya.
+Di folder ini Orang 1 disebut Orang A dan Orang 2 disebut Orang B.
 
-Hasil perhitungan manual, hasil validasi sistem, dan hasil codingan
-harus sama.
+**Orang A (Orang 1): implementasi dan menghitung akurasi**
+
+1. Siapkan 20 pertanyaan uji beserta kunci jawaban BENAR/SALAH.
+2. Kirim pertanyaan satu per satu ke AiChatBot.
+3. Catat jawaban chatbot apa adanya ke tabel/CSV.
+4. Beri penilaian BENAR jika jawaban sesuai kunci, SALAH jika tidak sesuai.
+5. Hitung manual di kertas jumlah BENAR dan SALAH.
+6. Hitung manual akurasinya di kertas: jumlah BENAR / 20 x 100%.
+7. Serahkan hasil pengujian dan kertas hitungan manual ke Orang B.
+
+**Orang B (Orang 2): mencari dan membuat codingan akurasi**
+
+1. Cari referensi rumus dan cara menghitung akurasi.
+2. Buat program `hitung_akurasi_chatbot.py` berdasarkan rumus akurasi.
+3. Terima tabel hasil pengujian dan hitungan manual dari Orang A.
+4. Masukkan data ke program dan jalankan.
+5. Catat hasil akurasi dari program.
+6. Cocokkan hasil program dengan hitungan manual Orang A. Jika
+   berbeda, periksa ulang datanya.
+7. Jelaskan tahapan codingannya dan tulis kesimpulan hasil akurasi.
+
+Hasil hitungan manual di kertas dan hasil codingan harus sama.
 
 Tanda **[Orang A]** dan **[Orang B]** di bawah menunjukkan bagian yang
 harus dipelajari masing-masing orang.
